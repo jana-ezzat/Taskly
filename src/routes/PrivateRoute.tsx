@@ -1,9 +1,18 @@
 import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const PrivateRoute = () => {
-    const isLoggedIn = false;
+  const { user, isLoading } = useAuth();
 
-    return isLoggedIn ? <Outlet /> : <Navigate to="/auth/login" />;
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return user ? <Outlet /> : <Navigate to="/auth/login" replace />;
 };
 
 export default PrivateRoute;

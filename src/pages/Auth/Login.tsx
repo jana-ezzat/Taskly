@@ -6,19 +6,33 @@ import AuthInput from "@/components/common/Auth/AuthInput";
 import MainButton from "@/components/common/MainButton";
 import { Link } from "react-router-dom";
 import { Mail, Lock } from "lucide-react";
+import { login } from "@/lib/api/auth";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
   });
 
-  const onSubmit = (data: loginFormData) => {
-    console.log("Form Data:", data);
+  const onSubmit = async (data: loginFormData) => {
+    try {
+      await login({
+        email: data.email,
+        password: data.password,
+      });
+      navigate("/dashboard");
+    } catch (error: any) {
+      setError("root", {
+        message: error.message ?? "An error occurred during login. Please try again."
+      });
+    }
   };
 
   return (
