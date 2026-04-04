@@ -4,6 +4,7 @@ import Signup from "@/pages/Auth/Signup";
 import Login from "@/pages/Auth/Login";
 import ForgotPassword from "@/pages/Auth/ForgotPass";
 import ResetPassword from "@/pages/Auth/ResetPass";
+import Verify from "@/pages/Auth/Verify";
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ export const router = createBrowserRouter([
   {
     path: "/auth/forgot-password",
     element: <ForgotPassword />,
+  },
+  {
+    path: "/auth/verify",
+    element: <Verify />,
   },
   {
     path: "/auth/reset-password",

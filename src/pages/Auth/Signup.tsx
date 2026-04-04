@@ -20,11 +20,6 @@ export default function Signup() {
   const password = useWatch({ control, name: "password" });
 
   const onSubmit = (data: signUpFormData) => {
-    // try {
-    //   await signUpUser(data);
-    // } catch (error) {
-    //   console.error("Signup failed:", error);
-    // }
     console.log("Form Data:", data);
   };
 

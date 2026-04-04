@@ -18,11 +18,6 @@ export default function Login() {
   });
 
   const onSubmit = (data: loginFormData) => {
-    // try {
-    //   await signUpUser(data);
-    // } catch (error) {
-    //   console.error("Signup failed:", error);
-    // }
     console.log("Form Data:", data);
   };
 

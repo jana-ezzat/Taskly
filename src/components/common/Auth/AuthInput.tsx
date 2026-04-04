@@ -58,9 +58,7 @@ const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           />
 
           {icon && (
-            <span className="absolute right-3 text-ink-muted pointer-events-none">
-              {icon}
-            </span>
+            <span className="absolute right-3 text-ink-muted">{icon}</span>
           )}
         </div>
 
