@@ -1,36 +1,39 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   /* ----------------------------------------------------------
      COLOR — Action Blue & Tonal Range
   ---------------------------------------------------------- */
 
-  --color-primary: #0030b5; /* Action Blue — primary */
-  --color-primary-container: #1952c2; /* Primary Container */
-  --color-surface-highest: #dce6f8; /* Surface Highest */
-  --color-surface-low: #f1f3f8; /* Surface Low */
-  --color-background: #f7f9ff; /* Background */
+  --color-primary: #0030b5;
+  --color-primary-hover: #003d9b;
+  --color-primary-container: #1952c2;
+  --color-surface-highest: #dce6f8;
+  --color-surface-low: #f1f3ff;
+  --color-background: #f9f9ff;
 
   /* ----------------------------------------------------------
      COLOR — Slate Neutrals
   ---------------------------------------------------------- */
 
-  --color-slate-900: #14283c; /* Darkest slate */
-  --color-slate-600: #4f5f7b; /* Mid slate */
-  --color-slate-700: #434654; /* Mid slate */
-  --color-slate-200: #c3c8e5; /* Light slate */
-  /* Light slate */
+  --color-slate-900: #14283c;
+  --color-slate-800: #041b3c;
+  --color-slate-700: #434654;
+  --color-slate-600: #4f5f7b;
+  --color-slate-200: #c3c8e5;
 
   /* ----------------------------------------------------------
      COLOR — Semantic
   ---------------------------------------------------------- */
 
-  --color-success: #62e8a0; /* Success green */
-  --color-error: #c0292b; /* Error red */
-  --color-warning: #f5a800; /* Warning amber */
+  --color-success: #62e8a0;
+  --color-error: #ba1a1a;
+  --color-warning: #f5a800;
 
   /* ----------------------------------------------------------
-     COLOR — Utility aliases (maps common names to tokens)
+     COLOR — Aliases
   ---------------------------------------------------------- */
 
   --color-brand: var(--color-primary);
@@ -42,18 +45,17 @@
   --color-ink-subtle: var(--color-slate-200);
 
   /* ----------------------------------------------------------
-     TYPOGRAPHY — Inter Typeface Family
+     TYPOGRAPHY
   ---------------------------------------------------------- */
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale */
   --text-display-lg: clamp(2.5rem, 5vw, 3.5rem);
   --text-headline-lg: clamp(1.75rem, 3vw, 2.25rem);
-  --text-title-md: 1.25rem; /* 20px */
-  --text-body-md: 1rem; /* 16px */
-  --text-label-sm: 0.6875rem; /* 11px */
+  --text-title-md: 1.25rem;
+  --text-body-md: 1rem;
+  --text-label-sm: 0.6875rem;
 
   --font-weight-body: 400;
   --font-weight-title: 500;
@@ -70,30 +72,30 @@
   --tracking-label: 0.1em;
 
   /* ----------------------------------------------------------
-     SPACING — 4-point grid (extends Tailwind defaults)
+     SPACING
   ---------------------------------------------------------- */
 
-  --spacing-xs: 0.25rem; /*  4px */
-  --spacing-sm: 0.5rem; /*  8px */
-  --spacing-md: 1rem; /* 16px */
-  --spacing-lg: 1.5rem; /* 24px */
-  --spacing-xl: 2rem; /* 32px */
-  --spacing-2xl: 3rem; /* 48px */
-  --spacing-3xl: 4rem; /* 64px */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
 
   /* ----------------------------------------------------------
      BORDER RADIUS
   ---------------------------------------------------------- */
 
-  --radius-xs: 0.25rem; /* 4px  — chips, badges */
-  --radius-sm: 0.5rem; /* 8px  — inputs, cards */
-  --radius-md: 0.75rem; /* 12px — modals, panels */
-  --radius-lg: 0.5rem; /* 16px — cards */
-  --radius-xl: 1.5rem; /* 24px — feature sections */
-  --radius-full: 9999px; /* pill */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
 
   /* ----------------------------------------------------------
-     SHADOWS — Tonal layering (no harsh drop shadows)
+     SHADOWS
   ---------------------------------------------------------- */
 
   --shadow-xs: 0 1px 2px 0 rgb(0 48 181 / 0.06);
@@ -103,7 +105,7 @@
   --shadow-xl: 0 16px 48px 0 rgb(0 48 181 / 0.18);
 
   /* ----------------------------------------------------------
-     GRADIENTS — Signature CTA (135-degree primary → container)
+     GRADIENTS
   ---------------------------------------------------------- */
 
   --gradient-cta: linear-gradient(
@@ -130,7 +132,7 @@
   --duration-slow: 350ms;
 
   /* ----------------------------------------------------------
-     COMPONENT TOKENS — Inputs & Form Controls
+     COMPONENT TOKENS — Inputs
   ---------------------------------------------------------- */
 
   --input-border: var(--color-slate-200);
@@ -150,23 +152,20 @@
   --btn-padding-x: 1.25rem;
   --btn-padding-y: 0.625rem;
 
-  /* Primary */
   --btn-primary-bg: var(--color-primary);
   --btn-primary-bg-hover: var(--color-primary-container);
   --btn-primary-text: #ffffff;
 
-  /* Secondary */
   --btn-secondary-bg: transparent;
   --btn-secondary-border: var(--color-primary);
   --btn-secondary-text: var(--color-primary);
 
-  /* Ghost */
   --btn-ghost-bg: transparent;
   --btn-ghost-text: var(--color-slate-600);
   --btn-ghost-bg-hover: var(--color-surface-highest);
 
   /* ----------------------------------------------------------
-     COMPONENT TOKENS — Cards / Layering Principle
+     COMPONENT TOKENS — Cards
   ---------------------------------------------------------- */
 
   --card-bg: #ffffff;
@@ -178,7 +177,7 @@
   --surface-nested-radius: var(--radius-sm);
 
   /* ----------------------------------------------------------
-     ICONOGRAPHY — 24px Material Symbols Outlined baseline
+     ICONOGRAPHY
   ---------------------------------------------------------- */
 
   --icon-size-sm: 16px;
@@ -186,10 +185,23 @@
   --icon-size-lg: 32px;
   --icon-color: var(--color-slate-600);
   --icon-color-active: var(--color-primary);
+
+  /* ----------------------------------------------------------
+     SIDEBAR — single source of truth via @theme inline below
+  ---------------------------------------------------------- */
+
+  --color-sidebar: #f1f3ff;
+  --color-sidebar-foreground: var(--color-slate-800);
+  --color-sidebar-primary: var(--color-primary-hover);
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #ffffff;
+  --color-sidebar-accent-foreground: var(--color-primary-hover);
+  --color-sidebar-border: transparent;
+  --color-sidebar-ring: var(--color-primary);
 }
 
 /* ============================================================
-   BASE RESETS & GLOBAL DEFAULTS
+   BASE RESETS
    ============================================================ */
 
 *,
@@ -216,7 +228,6 @@ body {
 
 /* ============================================================
    TYPOGRAPHY UTILITIES
-   Tailwind @utility lets you write: class="text-display-lg"
    ============================================================ */
 
 @utility text-display-lg {
@@ -253,8 +264,6 @@ body {
 
 /* ============================================================
    COMPONENT UTILITIES
-   Usage: class="btn-primary" / "btn-secondary" / "btn-ghost"
-          class="input-base"  / "card-base"
    ============================================================ */
 
 @utility btn-base {
@@ -377,7 +386,7 @@ body {
   border-color: var(--color-error) !important;
   background-color: var(--input-bg-error);
   &:focus {
-    box-shadow: 0 0 0 3px rgb(192 41 43 / 0.12);
+    box-shadow: 0 0 0 3px rgb(186 26 26 / 0.12);
   }
 }
 
@@ -416,10 +425,25 @@ body {
 }
 
 /* ============================================================
-   FOCUS RING — accessible global default
+   FOCUS RING
    ============================================================ */
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* ============================================================
+   DARK MODE — Sidebar overrides only
+   ============================================================ */
+
+.dark {
+  --color-sidebar: hsl(240 5.9% 10%);
+  --color-sidebar-foreground: hsl(240 4.8% 95.9%);
+  --color-sidebar-primary: hsl(224.3 76.3% 48%);
+  --color-sidebar-primary-foreground: hsl(0 0% 100%);
+  --color-sidebar-accent: hsl(240 3.7% 15.9%);
+  --color-sidebar-accent-foreground: var(--color-primary-hover);
+  --color-sidebar-border: transparent;
+  --color-sidebar-ring: hsl(217.2 91.2% 59.8%);
 }
