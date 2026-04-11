@@ -12,7 +12,7 @@ const PublicRoute = () => {
     );
   }
 
-  return !user ? <Outlet /> : <Navigate to="/dashboard" replace />;
+  return !user ? <Outlet /> : <Navigate to="/projects" replace />;
 };
 
 export default PublicRoute;

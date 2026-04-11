@@ -6,8 +6,9 @@ import VerifyCode from "@/pages/Auth/Verify";
 import ResetPassword from "@/pages/Auth/ResetPass";
 import PublicRoute from "./PublicRoute";
 import PrivateRoute from "./PrivateRoute";
-import Dashboard from "@/pages/Dashboard";
 import MainLayout from "@/components/layout/MainLayout";
+import Projects from "@/pages/Projects/Projects";
+import AddProject from "@/pages/Projects/AddProject";
 
 export const router = createBrowserRouter([
   {
@@ -31,8 +32,16 @@ export const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           {
-            path: "/dashboard",
-            element: <Dashboard />,
+            path: "/projects",
+            element: <Projects />,
+          },
+          {
+            path: "/add-project",
+            element: <AddProject />, // This matches the 'to' in your Link
+          },
+          {
+            path: "/projects/:id/edit",
+            element: <AddProject />, // This matches the 'to' in your Link
           },
         ],
       },

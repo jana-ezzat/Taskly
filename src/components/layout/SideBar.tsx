@@ -28,7 +28,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      {/* ── Logo — always visible, smaller when collapsed ── */}
+      {/* ── Logo ── */}
       <SidebarHeader
         className={
           isCollapsed
@@ -38,7 +38,7 @@ export function AppSidebar() {
         <Logo iconOnly={isCollapsed} />
       </SidebarHeader>
 
-      {/* ── Nav items ──────────────────────────────────── */}
+      {/* ── Nav items ────────────────────────────── */}
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
@@ -56,7 +56,6 @@ export function AppSidebar() {
                             ? "bg-white rounded-sm text-primary-hover shadow-sm"
                             : "text-slate-800 hover:bg-white hover:rounded-sm hover:text-primary-hover",
                         ].join(" ")}>
-                        {/* Bigger icon when collapsed */}
                         <Icon
                           size={isCollapsed ? 28 : 22}
                           className="shrink-0 transition-all duration-200"
@@ -72,7 +71,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      {/* ── Footer ─────────────────────────────────────── */}
+      {/* ── Footer ──────────────────── */}
       <SidebarFooter className="px-3 pb-4">
         {!isCollapsed && (
           <>
@@ -81,8 +80,7 @@ export function AppSidebar() {
               style={{ borderTop: "1px solid rgba(195, 198, 214, 0.2)" }}
             />
             <SidebarMenu>
-              {/* ── Collapse button ── */}
-              <SidebarMenuItem>
+              <SidebarMenuItem className="hidden md:flex">
                 <SidebarMenuButton
                   onClick={toggleSidebar}
                   tooltip="Collapse"
@@ -97,7 +95,7 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
-              {/* ── Logout ── */}
+              {/* Logout */}
               <SidebarMenuItem>
                 <SidebarMenuButton
                   onClick={handleLogout}
@@ -111,10 +109,9 @@ export function AppSidebar() {
           </>
         )}
 
-        {/* ── Expand button — collapsed only ── */}
         {isCollapsed && (
           <SidebarMenu>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="hidden md:flex">
               <SidebarMenuButton
                 onClick={toggleSidebar}
                 tooltip="Expand"
