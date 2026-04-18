@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import ProjectsHeader from "@/components/Projects/Header/ProjectsHeader";
 import {
   ProjectCard,
@@ -11,58 +11,35 @@ import { EmptyState } from "@/components/common/EmptyState";
 import ProjectsSkeleton from "@/components/Projects/ProjectsGrid/ProjectsSkeleton";
 import { getProjects } from "@/lib/services/projects";
 import { useNavigate } from "react-router-dom";
+import { Plus } from "lucide-react";
+import { useAsync } from "@/hooks/useAsync";
 
 const PAGE_SIZE = 12;
 
-type PageState = "idle" | "loading" | "empty" | "error";
-
 export default function Projects() {
   const navigate = useNavigate();
-
   const [currentPage, setCurrentPage] = useState(1);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [totalCount, setTotalCount] = useState(0);
-  const [pageState, setPageState] = useState<PageState>("loading");
 
+  const { data, loading, error, refetch } = useAsync(
+    () => getProjects(currentPage),
+    [currentPage],
+  );
+
+  const projects: Project[] = data?.projects ?? [];
+  const totalCount = data?.totalCount ?? 0;
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+  const isEmpty = !loading && !error && projects.length === 0;
 
-  const fetchProjects = async (page: number) => {
-    setPageState("loading");
-    try {
-      const { projects, totalCount } = await getProjects(page);
-      setProjects(projects);
-      setTotalCount(totalCount);
-      setPageState(projects.length === 0 ? "empty" : "idle");
-    } catch {
-      setPageState("error");
-    }
-  };
-
-  useEffect(() => {
-    fetchProjects(currentPage);
-  }, [currentPage]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
-  const handleCreateProject = () => {
-    // TODO: open create project modal
-  };
-
-  const handleOpenProject = (id: string) => {
-    navigate(`/projects/${id}/edit`);
-  };
+  const handleCreateProject = () => navigate("/add-project");
+  const handleOpenProject = (id: string) => navigate(`/projects/${id}/edit`);
 
   return (
     <div className="flex flex-col gap-6 p-6 pb-24 md:pb-6 min-h-full">
       <ProjectsHeader />
 
-      {pageState === "error" && (
-        <ErrorState onRetry={() => fetchProjects(currentPage)} />
-      )}
+      {error && <ErrorState onRetry={refetch} />}
 
-      {pageState === "empty" && (
+      {isEmpty && (
         <EmptyState
           title="No Projects"
           description="You don't have any projects yet. Start by defining
@@ -73,13 +50,13 @@ export default function Projects() {
         />
       )}
 
-      {pageState === "loading" && (
+      {loading && (
         <section aria-label="Loading projects">
           <ProjectsSkeleton />
         </section>
       )}
 
-      {pageState === "idle" && (
+      {!loading && !error && projects.length > 0 && (
         <>
           <section aria-label="Projects list">
             <ul
@@ -101,8 +78,15 @@ export default function Projects() {
             totalPages={totalPages}
             totalCount={totalCount}
             pageSize={PAGE_SIZE}
-            onPageChange={handlePageChange}
+            onPageChange={setCurrentPage}
           />
+
+          <button
+            onClick={handleCreateProject}
+            style={{ background: "linear-gradient(135deg, #003D9B, #0052CC)" }}
+            className="md:hidden fixed bottom-25 right-5 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer z-50">
+            <Plus size={24} className="text-white" />
+          </button>
         </>
       )}
     </div>

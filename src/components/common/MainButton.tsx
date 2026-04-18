@@ -16,11 +16,16 @@ export default function MainButton({
 }: MainButtonProps) {
   return (
     <button
+      style={{
+        background: "linear-gradient(135deg, #003D9B, #0052CC)",
+        boxShadow:
+          "0px 4px 6px -4px rgba(0, 61, 155, 0.20), 0px 10px 15px -3px rgba(0, 61, 155, 0.20)",
+      }}
       className={`
-        btn-primary
         ${fullWidth ? "w-full" : ""}
-        py-4 px-4 text-base font-semibold rounded
-        disabled:opacity-60 disabled:cursor-not-allowed
+        py-4 px-4 text-base font-semibold rounded text-white
+        disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer
+        transition-opacity duration-200
         ${className}
       `}
       disabled={disabled || isLoading}

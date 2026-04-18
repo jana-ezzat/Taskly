@@ -9,6 +9,7 @@ import PrivateRoute from "./PrivateRoute";
 import MainLayout from "@/components/layout/MainLayout";
 import Projects from "@/pages/Projects/Projects";
 import AddProject from "@/pages/Projects/AddProject";
+import ProjectMembers from "@/pages/Projects/ProjectMembers";
 
 export const router = createBrowserRouter([
   {
@@ -42,6 +43,10 @@ export const router = createBrowserRouter([
           {
             path: "/projects/:id/edit",
             element: <AddProject />, // This matches the 'to' in your Link
+          },
+          {
+            path: "/projects/:id/members",
+            element: <ProjectMembers />,
           },
         ],
       },
